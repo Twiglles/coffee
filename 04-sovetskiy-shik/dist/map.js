@@ -40,6 +40,15 @@
     // Store label offsets in map coordinates once, rather than moving pins on every gesture.
     markerAnchors=positions.map(p=>[viewCenter[0]+(clamp(width*.47+p[0],24,width-24)-width*.47)/base,viewCenter[1]+(clamp(routeHeight()*.52+p[1],57,height-41)-routeHeight()*.52)/base]);
   }
+  function spreadMarkers(){
+    const pos=data.points.map(p=>project(p.routeXY[0],p.routeXY[1]));
+    for(let pass=0;pass<12;pass++)for(let i=0;i<pos.length;i++)for(let j=i+1;j<pos.length;j++){
+      const a=pos[i],b=pos[j];let dx=b[0]-a[0],dy=b[1]-a[1],distance=Math.hypot(dx,dy);
+      if(distance>=38)continue;if(distance<.1){dx=1;dy=0;distance=1;}
+      const shift=(38-distance)/2+.2;a[0]-=dx/distance*shift;a[1]-=dy/distance*shift;b[0]+=dx/distance*shift;b[1]+=dy/distance*shift;
+    }
+    return pos;
+  }
   function indexGeometry(){
     const box=g=>{let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(const p of g){minX=Math.min(minX,p[0]);minY=Math.min(minY,p[1]);maxX=Math.max(maxX,p[0]);maxY=Math.max(maxY,p[1]);}return[minX,minY,maxX,maxY];};
     data.roads=data.roads.filter(r=>validLine(r?.g));data.buildings=data.buildings.filter(b=>validRing(b?.g));
@@ -113,7 +122,7 @@
   function draw(){
     scheduled=false;if(!data||!colours||!hasSize||markerAnchors.length!==data.points.length)return;
     scale=fitScale()*zoom;
-    markerPositions=markerAnchors.map(p=>project(...p));
+    markerPositions=scale<=fitScale()*1.05?markerAnchors.map(p=>project(...p)):spreadMarkers();
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.lineCap='round';ctx.lineJoin='round';ctx.clearRect(0,0,width,height);ctx.fillStyle=colours.map;ctx.fillRect(0,0,width,height);
     data.parks.forEach(p=>{if(!inView(p.box))return;line(p,true);ctx.fillStyle=colours.park;ctx.fill();});
     for(const water of data.water||[]){if(inView(water.box)){line(water,true);ctx.fillStyle='#d3e2e7';ctx.fill();}}
