@@ -75,3 +75,6 @@ html,body{overscroll-behavior:none}
 .geo-sheet>.geo-consent-copy{margin:12px 0 0;text-align:center}
 
 .geo-sheet>.geo-sheet-privacy,.geo-sheet>.geo-consent-copy{text-align:left}
+
+.expand-control{top:60px;right:12px;width:40px;height:40px;padding:10px}.expand-control .ic-close{display:none}.expand-control[aria-pressed=true] .ic-open{display:none}.expand-control[aria-pressed=true] .ic-close{display:block}
+.experience.is-expanded{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}.experience.is-expanded .masthead,.experience.is-expanded .route-footer{display:none}.experience.is-expanded .map-viewport{border-radius:16px}

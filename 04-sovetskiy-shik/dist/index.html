@@ -9,7 +9,7 @@
   <title>Советский шик города Р. — Маршрут перестроен</title>
   <link rel="preload" href="./assets/benzin-semibold.otf" as="font" type="font/otf" crossorigin>
   <link rel="preload" href="./assets/montserrat-medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=single-route-2">
+  <link rel="stylesheet" href="./style.css?v=single-route-3">
 </head>
 <body>
   <main class="experience" aria-label="Twiglles × Coffee Like. Маршрут перестроен">
@@ -31,6 +31,7 @@
         <canvas id="city-canvas" aria-hidden="true"></canvas>
         <div class="map-heading" aria-hidden="true"><span class="map-locator"><svg viewBox="0 0 20 20"><path d="M10 17s5-5.3 5-9A5 5 0 0 0 5 8c0 3.7 5 9 5 9Z"/><circle cx="10" cy="8" r="1.6"/></svg>Рязань</span></div>
         <button id="route-center" class="map-control route-center-control" aria-label="К маршруту" title="Показать весь маршрут">К маршруту</button>
+        <button id="map-expand" class="map-control expand-control" aria-label="Развернуть карту" aria-pressed="false" title="Развернуть карту"><svg class="ic-open" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><svg class="ic-close" viewBox="0 0 24 24"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg></button>
         <div class="map-markers" id="markers"></div>
         <div class="user-location" id="user-location" hidden aria-label="Вы здесь"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 24 24 14 19 4 24Z"/></svg><span>Вы здесь</span></div>
         <article class="map-place-card" id="place-tooltip" role="region" aria-labelledby="place-name" hidden><button class="place-close" id="close-place" aria-label="Закрыть описание"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg></button><div id="place-card-scroll" class="map-card-scroll"><h2 id="place-name">Улица Циолковского</h2><p id="place-address" class="map-card-address">Начало прогулки: ул. Циолковского, 1</p><p id="place-description" class="map-card-description"></p></div></article>
@@ -60,6 +61,7 @@
   </main>
   <script src="./map.js?v=single-route-2" defer></script>
   <script src="./visits.js?v=single-route-2" defer></script>
+  <script src="./expand.js?v=1" defer></script>
 </body>
 </html>
 
